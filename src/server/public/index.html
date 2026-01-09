@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDM Otomasyon | CRM Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="logoedmrbg.ico" type="image/x-icon">
+    <style>
+        :root {
+            --primary: #F16E10;
+            /* Orange */
+            --secondary: #28CE8C;
+            /* Green */
+            --accent: #10AFC0;
+            /* Blue/Turquoise */
+            --dark: #233240;
+            /* Black/Dark Gray */
+            --light: #FFFFFF;
+            --bg: #F7F9FC;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header / Navbar */
+        header {
+            background: var(--light);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-container img {
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: -0.025em;
+        }
+
+        .brand-name span {
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .welcome-section {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.25rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-section p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* UI Cards */
+        .card {
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1.5px solid var(--bg);
+            padding-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .icon-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        input {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+            background: #fff;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(241, 110, 16, 0.15);
+        }
+
+        /* File Upload Area */
+        .file-upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background-color: var(--bg);
+            position: relative;
+        }
+
+        .file-upload-zone:hover {
+            border-color: var(--accent);
+            background-color: #f0f9ff;
+        }
+
+        .file-upload-zone.active {
+            border-color: var(--secondary);
+            background-color: #f0fdf4;
+        }
+
+        .file-upload-zone input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .upload-text {
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .upload-hint {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Actions */
+        .actions {
+            margin-top: 2rem;
+        }
+
+        .btn-start {
+            width: 100%;
+            padding: 1rem 2rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 12px rgba(241, 110, 16, 0.3);
+        }
+
+        .btn-start:hover {
+            background-color: #d85f0b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(241, 110, 16, 0.4);
+        }
+
+        .btn-start:active {
+            transform: translateY(0);
+        }
+
+        .btn-start:disabled {
+            background-color: var(--border);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Progress Overlay */
+        #loadingOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(35, 50, 64, 0.85);
+            /* var(--dark) with opacity */
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid rgba(255, 255, 255, 0.2);
+            border-top: 6px solid var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1.5rem;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Success Message */
+        .success-banner {
+            display: none;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 640px) {
+            main {
+                padding: 1rem;
+            }
+
+            .welcome-section h1 {
+                font-size: 1.75rem;
+            }
+
+            header {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="EDM Logo">
+            <div class="brand-name">EDM <span>Otomasyon</span></div>
+        </div>
+        <div style="font-size: 14px; color: var(--text-muted); font-weight: 500;">İş'te Dönüşüm Bu!</div>
+    </header>
+
+    <main>
+        <div class="welcome-section">
+            <h1>Kuruluş Başvurusu</h1>
+            <p>Vergi Levhası PDF'inizi yükleyin ve bilgileri tamamlayın.</p>
+        </div>
+
+        <form id="automationForm">
+            <!-- PDF Upload Section -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon-circle">📄</div>
+                    <div class="card-title">Hızlı Veri Girişi</div>
+                </div>
+
+                <div class="file-upload-zone" id="dropZone">
+                    <span class="upload-icon">☁️</span>
+                    <div class="upload-text">Vergi Levhası PDF'ini Buraya Bırakın</div>
+                    <div class="upload-hint">veya dosyayı seçmek için tıklayın</div>
+                    <input type="file" id="taxPlate" name="taxPlate" accept=".pdf" required>
+                    <div id="fileName" class="upload-hint" style="font-weight: 600; color: var(--secondary);"></div>
+                </div>
+            </div>
+
+            <!-- Manual Data Entry -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon-circle">👤</div>
+                    <div class="card-title">Sorumlu İletişim Bilgileri</div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="isTelefonu">İş Telefonu</label>
+                        <input type="tel" id="isTelefonu" name="isTelefonu" placeholder="05XX XXX XX XX" required
+                            pattern="0[0-9]{10}">
+                    </div>
+                    <div class="form-group">
+                        <label for="sorumluEmail">E-Posta Adresi</label>
+                        <input type="email" id="sorumluEmail" name="sorumluEmail" placeholder="ornek@firma.com"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sorumluTCKN">TC Kimlik No (Opsiyonel)</label>
+                        <input type="text" id="sorumluTCKN" name="sorumluTCKN" placeholder="11 Haneli TCKN"
+                            maxlength="11" pattern="[0-9]{11}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn-start" id="submitBtn">
+                    <span>🚀</span>
+                    Otomasyonu Başlat
+                </button>
+                <div id="successBanner" class="success-banner">
+                    ✅ Talep alındı! Playwright browser açılıyor, lütfen bekleyin...
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <div id="loadingOverlay">
+        <div class="spinner"></div>
+        <h2 style="margin-bottom: 0.5rem;">Analiz Ediliyor...</h2>
+        <p>PDF verileri çıkarılıyor ve motor hazırlanıyor.</p>
+    </div>
+
+    <script>
+        const form = document.getElementById('automationForm');
+        const fileInput = document.getElementById('taxPlate');
+        const dropZone = document.getElementById('dropZone');
+        const fileNameDisplay = document.getElementById('fileName');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const submitBtn = document.getElementById('submitBtn');
+        const successBanner = document.getElementById('successBanner');
+
+        // File interaction effects
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                fileNameDisplay.textContent = 'Seçilen Dosya: ' + fileInput.files[0].name;
+                dropZone.classList.add('active');
+            }
+        });
+
+        // Form Submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            loadingOverlay.style.display = 'flex';
+            submitBtn.disabled = true;
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch('/start-automation', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    successBanner.style.display = 'block';
+                    // We don't hide the overlay immediately because browser needs to launch
+                    setTimeout(() => {
+                        loadingOverlay.style.display = 'none';
+                    }, 3000);
+                } else {
+                    const error = await response.text();
+                    alert('Hata: ' + error);
+                    loadingOverlay.style.display = 'none';
+                    submitBtn.disabled = false;
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Sunucu hatası oluştu.');
+                loadingOverlay.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Simple Drag & Drop visual feedback
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.add('active'), false);
+        });
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.add('active'), false);
+        });
+    </script>
+</body>
+
+</html>

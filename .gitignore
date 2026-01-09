@@ -1,0 +1,10 @@
+node_modules/
+.env
+logs/
+debug/
+uploads/
+*.jnlp
+dist/
+build/
+.DS_Store
+*.log
